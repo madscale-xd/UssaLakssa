@@ -6,6 +6,10 @@ using MyGrid.Code;
 using System;
 public class Enemy : MonoBehaviour //(OVERWORLD) Enemy only moves when player does their move
 {
+    [Header ("Sprites")]
+    [SerializeField] GameObject spriteHolder;
+    [SerializeField] private Sprite walkSprite;
+    [SerializeField] private Sprite idleSprite;
     private TileSharing tileSharer;
     [SerializeField] private float moveDuration = 0.33f;
     private LeaderMovement leader;
@@ -14,9 +18,11 @@ public class Enemy : MonoBehaviour //(OVERWORLD) Enemy only moves when player do
     {
         tileSharer = GetComponent<TileSharing>();
         leader = FindFirstObjectByType<LeaderMovement>();
+        spriteHolder.GetComponent<SpriteRenderer>().sprite = idleSprite;
     }
     public IEnumerator TryMoveEnemy()
     {
+        spriteHolder.GetComponent<SpriteRenderer>().sprite = walkSprite;
         TileController newTile = ChooseTile();
         float tileDiff = tileSharer.CurrentTile.transform.position.y - newTile.transform.position.y;
         tileSharer.UpdateTile(newTile);
@@ -43,6 +49,13 @@ public class Enemy : MonoBehaviour //(OVERWORLD) Enemy only moves when player do
     {
         Vector3 startPosition = transform.position;
         Vector3 newPosition = tileSharer.CurrentTile.transform.position;
+        if(startPosition.x > newPosition.x)
+        {
+            spriteHolder.transform.rotation = Quaternion.Euler(0, 180, 0);
+        }else if(startPosition.x < newPosition.x)
+        {
+            spriteHolder.transform.rotation = Quaternion.Euler(0, 0, 0);
+        }
         newPosition.y = transform.position.y - tileDiff;
         float elapsedTime = 0f;
 
@@ -55,5 +68,6 @@ public class Enemy : MonoBehaviour //(OVERWORLD) Enemy only moves when player do
         }
         transform.position = newPosition;
         tileSharer.TryTileShare();
+        spriteHolder.GetComponent<SpriteRenderer>().sprite = idleSprite;
     }
 }
