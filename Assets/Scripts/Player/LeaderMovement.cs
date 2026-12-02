@@ -36,16 +36,19 @@ public class LeaderMovement : MonoBehaviour
         if (Keyboard.current.dKey.wasPressedThisFrame && !isMoving)
         {
             TryMove(currentLeader.companionTile().CurrentTile.GetNeighbour(Direction.Right));
+            currentLeader.RotateSprite(0, 0, 0);    //rotate back normal rtl
         }
 
         if (Keyboard.current.aKey.wasPressedThisFrame && !isMoving)
         {
             TryMove(currentLeader.companionTile().CurrentTile.GetNeighbour(Direction.Left));
+            currentLeader.RotateSprite(0, 180, 0);  //ltr rotate
         }
     }
     void TryMove(TileController newTile)
     {
         if (newTile == null) return;
+        currentLeader.SpriteWalk();
         float tileDiff = currentLeader.companionTile().CurrentTile.transform.position.y - newTile.transform.position.y;
         LeaderMoved?.Invoke();          //START TURN RESOLUTION THROUGH OVERWORLDMANAGER
         if (Mathf.Abs(tileDiff) > 1) return;
@@ -77,6 +80,7 @@ public class LeaderMovement : MonoBehaviour
         }
         currentLeader.transform.position = newPosition;
         currentLeader.companionTile().TryTileShare();
+        currentLeader.SpriteIdle();
         TryRecruit();
     }
     void TryRecruit()
