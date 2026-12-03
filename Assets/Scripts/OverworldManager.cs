@@ -42,6 +42,7 @@ public class OverworldManager : MonoBehaviour
     IEnumerator PartyMove()
     {
         partyList = leader.CompanionList();
+        yield return new WaitForSeconds(delayBetweenTurns);
 
         for (int i = 0; i < partyList.Count; i++)
         {
@@ -60,6 +61,7 @@ public class OverworldManager : MonoBehaviour
     }
     IEnumerator ConcludeEnemies()
     {
+        yield return new WaitForSeconds(delayBetweenTurns);
         enemyList = new List<Enemy>(FindObjectsByType<Enemy>(FindObjectsSortMode.None));
         for (int i = 0; i < enemyList.Count; i++)
         {
