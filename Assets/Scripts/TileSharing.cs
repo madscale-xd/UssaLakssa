@@ -12,10 +12,12 @@ public class TileSharing : MonoBehaviour
     private TileController previousTile;
     public TileController PreviousTile => previousTile;   //getter
     private TileSharing[] TileSharers;
+    private SpriteRenderer sprite;
 
     void Start()
     {
         List<TileController> tiles = GridManager.Instance.Tiles;
+        sprite = transform.Find("SpriteHolder").GetComponent<SpriteRenderer>();
         currentTile = tiles[UnityEngine.Random.Range(0,tiles.Count)];
         transform.position = currentTile.transform.position + Vector3.up * 1.25f;
         FindTileSharers();
@@ -26,6 +28,14 @@ public class TileSharing : MonoBehaviour
         Vector3 pos = transform.position;
         pos.y = currentTile.transform.position.y + 1.25f;
         transform.position = pos;
+        if(transform.position.y <= 0.5)
+        {
+            SetAlpha(0);
+        }
+        else
+        {
+            SetAlpha(1);
+        }
     }
     private void FindTileSharers()
     {
@@ -89,5 +99,11 @@ public class TileSharing : MonoBehaviour
     public Companion CompanionCall()
     {
         return GetComponent<Companion>();
+    }
+    public void SetAlpha(float alpha)
+    {
+        Color currentColor = sprite.color;
+        currentColor.a = Mathf.Clamp01(alpha);
+        sprite.color = currentColor;
     }
 }

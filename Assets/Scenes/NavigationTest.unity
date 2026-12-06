@@ -675,7 +675,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Cinemachine::Cinemachine.CinemachineTransposer
   m_BindingMode: 1
-  m_FollowOffset: {x: 0, y: 5, z: -7}
+  m_FollowOffset: {x: 0, y: 5, z: -6.5}
   m_XDamping: 1
   m_YDamping: 1
   m_ZDamping: 1
@@ -1454,7 +1454,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 45
+  field of view: 60
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -1480,8 +1480,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1072626828}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.30517748, y: -6.8283523e-10, z: 2.1882482e-10, w: 0.95229554}
-  m_LocalPosition: {x: 0, y: 5.75, z: -7}
+  m_LocalRotation: {x: 0.32200623, y: -0.000000028214986, z: 0.000000009596536, w: 0.9467376}
+  m_LocalPosition: {x: 0, y: 5.75, z: -6.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1694,7 +1694,7 @@ MonoBehaviour:
   m_LookAt: {fileID: 255452757}
   m_Follow: {fileID: 255452757}
   m_Lens:
-    FieldOfView: 45
+    FieldOfView: 60
     OrthographicSize: 5
     NearClipPlane: 0.3
     FarClipPlane: 1000
@@ -1720,8 +1720,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1128939065}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.30517742, y: -6.506326e-10, z: 1.1833814e-10, w: 0.95229554}
-  m_LocalPosition: {x: 0, y: 5.75, z: -7}
+  m_LocalRotation: {x: 0.3220062, y: -0.000000028214982, z: 0.000000009596533, w: 0.9467376}
+  m_LocalPosition: {x: 0, y: 5.75, z: -6.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

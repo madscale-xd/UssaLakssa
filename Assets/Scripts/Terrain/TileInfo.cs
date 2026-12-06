@@ -8,12 +8,14 @@ public class TileInfo : MonoBehaviour
     private LeaderMovement leaderManager;
     private Companion leader;
     private bool FoggedUp = false;
-    private float FogMove = 20f;
+    private float FogMove = 3f;
     private Vector3 origPos;
     private Vector3 fogPos;
+    private MeshRenderer mesh;
     void Start()
     {
         leaderManager = FindFirstObjectByType<LeaderMovement>();
+        mesh = GetComponent<MeshRenderer>();
         leader = leaderManager.CurrentLeader;
         origPos = transform.position;
         fogPos = new Vector3(origPos.x, origPos.y - FogMove, origPos.z);
@@ -51,16 +53,21 @@ public class TileInfo : MonoBehaviour
         Vector3 startPosition = transform.position;
         float duration = 0.5f;
         float elapsedTime = 0f;
+        Color startColor = mesh.material.color;
+        Color targetColor = startColor;
+        targetColor.a = 0f;
 
         while(elapsedTime < duration)
         {
             float progress = elapsedTime / duration;
             transform.position = Vector3.Lerp(startPosition, fogPos, progress);
+            mesh.material.color = Color.Lerp(startColor, targetColor, progress);
             elapsedTime += Time.deltaTime;
             yield return null;
         }
         FoggedUp = true;
         transform.position = fogPos;
+        mesh.material.color = targetColor;
     }
 
     private IEnumerator FogDown()
@@ -68,15 +75,20 @@ public class TileInfo : MonoBehaviour
         Vector3 startPosition = transform.position;
         float duration = 0.5f;
         float elapsedTime = 0f;
+        Color startColor = mesh.material.color;
+        Color targetColor = startColor;
+        targetColor.a = 1f;
 
         while(elapsedTime < duration)
         {
             float progress = elapsedTime / duration;
             transform.position = Vector3.Lerp(startPosition, origPos, progress);
+            mesh.material.color = Color.Lerp(startColor, targetColor, progress);
             elapsedTime += Time.deltaTime;
             yield return null;
         }
         FoggedUp = false;
         transform.position = origPos;
+        mesh.material.color = targetColor;
     }
 }

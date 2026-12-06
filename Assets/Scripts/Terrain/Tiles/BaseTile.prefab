@@ -140,4 +140,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c43dbea89a841f14bb14a1b76ecd0a95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TileInfo
-  fogRange: 3
+  fogRange: 4
