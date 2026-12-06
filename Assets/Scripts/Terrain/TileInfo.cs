@@ -8,7 +8,7 @@ public class TileInfo : MonoBehaviour
     private LeaderMovement leaderManager;
     private Companion leader;
     private bool FoggedUp = false;
-    private float FogMove = 12f;
+    private float FogMove = 20f;
     private Vector3 origPos;
     private Vector3 fogPos;
     void Start()
@@ -23,17 +23,24 @@ public class TileInfo : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        
     }
 
     public void UpdateFog()
     {
-        float xDist = MathF.Abs(transform.position.x - leader.transform.position.x);
-        float zDist = MathF.Abs(transform.position.z - leader.transform.position.z);
-        if((xDist>fogRange || zDist >fogRange) && !FoggedUp)
+        float seerCount = 0;
+        if(MathF.Abs(transform.position.x - leader.transform.position.x) <= fogRange && 
+            MathF.Abs(transform.position.z - leader.transform.position.z) <= fogRange){seerCount++;}
+        foreach(Companion companion in leaderManager.CompanionList())
+        {
+            if(MathF.Abs(transform.position.x - companion.transform.position.x) <= fogRange && 
+                MathF.Abs(transform.position.z - companion.transform.position.z) <= fogRange){seerCount++;}
+        }
+        if(seerCount<=0 && !FoggedUp)
         {
             StartCoroutine(FogUp());
         }
-        else if((xDist <= fogRange && zDist <= fogRange) && FoggedUp)
+        else if(seerCount>0 && FoggedUp)
         {
             StartCoroutine(FogDown());
         }
