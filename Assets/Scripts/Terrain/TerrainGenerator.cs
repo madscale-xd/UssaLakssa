@@ -38,7 +38,7 @@ public class TerrainGenerator : MonoBehaviour
             for (int i = elevationY-1; i >= 0; i--)    
             {
                 Instantiate(tileSetting.rectangle.prefab, new Vector3(tile.transform.position.x, 
-                i, tile.transform.position.z), Quaternion.identity);
+                i, tile.transform.position.z), Quaternion.identity);    //make clones below tile to visualize elev
             }
         }
     }

@@ -10,6 +10,7 @@ public class OverworldManager : MonoBehaviour
     private LeaderMovement leader;
     private List<Companion> partyList;
     private List<Enemy> enemyList;
+    private List<TileInfo> tiles;
     [SerializeField] private float delayBetweenTurns;
     
     private void Awake()
@@ -29,6 +30,7 @@ public class OverworldManager : MonoBehaviour
         leader.LeaderMoved += StartResolution;
         partyList = leader.CompanionList();
         enemyList = new List<Enemy>(FindObjectsByType<Enemy>(FindObjectsSortMode.None));
+        tiles = new List<TileInfo>(FindObjectsByType<TileInfo>(FindObjectsSortMode.None));
     }
     void UpdateLeader()
     {
@@ -69,6 +71,10 @@ public class OverworldManager : MonoBehaviour
             yield return StartCoroutine(enemyList[i].TryMoveEnemy());
         }
         leader.setMoving(false);
+        foreach (TileInfo tile in tiles)
+        {
+            tile.UpdateFog();
+        }
     }
     void OnDisable()
     {
