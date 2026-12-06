@@ -20,6 +20,13 @@ public class TileSharing : MonoBehaviour
         transform.position = currentTile.transform.position + Vector3.up * 1.25f;
         FindTileSharers();
     }
+
+    void Update()   //instantly update EVERYONE on the y-coordinate of the tile under their feet
+    {
+        Vector3 pos = transform.position;
+        pos.y = currentTile.transform.position.y + 1.25f;
+        transform.position = pos;
+    }
     private void FindTileSharers()
     {
         TileSharers = FindObjectsByType<TileSharing>(FindObjectsSortMode.None);
