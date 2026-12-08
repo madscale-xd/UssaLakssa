@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using MyGrid.Code;
 using System;
+using Unity.VisualScripting;
 
 public class TileSharing : MonoBehaviour
 {
@@ -21,21 +22,11 @@ public class TileSharing : MonoBehaviour
         currentTile = tiles[UnityEngine.Random.Range(0,tiles.Count)];
         transform.position = currentTile.transform.position + Vector3.up * 1.25f;
         FindTileSharers();
+        UpdateAlpha();
     }
 
-    void Update()   //instantly update EVERYONE on the y-coordinate of the tile under their feet
+    void Update()
     {
-        Vector3 pos = transform.position;
-        pos.y = currentTile.transform.position.y + 1.25f;
-        transform.position = pos;
-        if(transform.position.y <= 0.5)
-        {
-            SetAlpha(0);
-        }
-        else
-        {
-            SetAlpha(1);
-        }
     }
     private void FindTileSharers()
     {
@@ -100,10 +91,33 @@ public class TileSharing : MonoBehaviour
     {
         return GetComponent<Companion>();
     }
-    public void SetAlpha(float alpha)
+    public void UpdateAlpha()
     {
-        Color currentColor = sprite.color;
-        currentColor.a = Mathf.Clamp01(alpha);
-        sprite.color = currentColor;
+        if(currentTile.GameObject().GetComponent<TileInfo>()._foggedUp == true)
+        {
+            StartCoroutine(SetAlpha(0));
+        }
+        else
+        {
+            StartCoroutine(SetAlpha(1));
+        }
+    }
+    public IEnumerator SetAlpha(float alpha)
+    {
+        Color startColor = sprite.color;
+        Color targetColor = startColor;
+        targetColor.a = Mathf.Clamp01(alpha);
+
+        float duration = 0.5f;
+        float elapsedTime = 0f;
+
+        while(elapsedTime < duration)
+        {
+            float progress = elapsedTime / duration;
+            sprite.color = Color.Lerp(startColor, targetColor, progress);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        sprite.color = targetColor;
     }
 }

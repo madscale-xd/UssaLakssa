@@ -8,6 +8,8 @@ public class TileInfo : MonoBehaviour
     private LeaderMovement leaderManager;
     private Companion leader;
     private bool FoggedUp = false;
+    public bool _foggedUp => FoggedUp;
+    private bool MovedDown = false;
     private float FogMove = 3f;
     private Vector3 origPos;
     private Vector3 fogPos;
@@ -20,6 +22,7 @@ public class TileInfo : MonoBehaviour
         origPos = transform.position;
         fogPos = new Vector3(origPos.x, origPos.y - FogMove, origPos.z);
         UpdateFog();
+        UpdateAlphaOneTime();
     }
 
     // Update is called once per frame
@@ -48,9 +51,9 @@ public class TileInfo : MonoBehaviour
         }
     }
 
-    private IEnumerator FogUp()
+    private IEnumerator FogUp() //fog activate, alpha on tiles to be slightly visible but not
     {
-        Vector3 startPosition = transform.position;
+        FoggedUp = true;
         float duration = 0.5f;
         float elapsedTime = 0f;
         Color startColor = mesh.material.color;
@@ -60,18 +63,16 @@ public class TileInfo : MonoBehaviour
         while(elapsedTime < duration)
         {
             float progress = elapsedTime / duration;
-            transform.position = Vector3.Lerp(startPosition, fogPos, progress);
             mesh.material.color = Color.Lerp(startColor, targetColor, progress);
             elapsedTime += Time.deltaTime;
             yield return null;
         }
-        FoggedUp = true;
-        transform.position = fogPos;
         mesh.material.color = targetColor;
     }
 
-    private IEnumerator FogDown()
+    private IEnumerator FogDown()   //fog deactivate
     {
+        FoggedUp = false;
         Vector3 startPosition = transform.position;
         float duration = 0.5f;
         float elapsedTime = 0f;
@@ -82,13 +83,53 @@ public class TileInfo : MonoBehaviour
         while(elapsedTime < duration)
         {
             float progress = elapsedTime / duration;
-            transform.position = Vector3.Lerp(startPosition, origPos, progress);
             mesh.material.color = Color.Lerp(startColor, targetColor, progress);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        mesh.material.color = targetColor;
+    }
+    
+    private IEnumerator MoveDown()  //move DOWN for battle arena-locking
+    {
+        Vector3 startPosition = transform.position;
+        float duration = 0.5f;
+        float elapsedTime = 0f;
+
+        while(elapsedTime < duration)
+        {
+            float progress = elapsedTime / duration;
+            transform.position = Vector3.Lerp(startPosition, fogPos, progress);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        MovedDown = true;
+        transform.position = fogPos;
+    }
+
+    private IEnumerator MoveUp()    //move BACK UP for battle arena-locking
+    {
+        Vector3 startPosition = transform.position;
+        float duration = 0.5f;
+        float elapsedTime = 0f;
+
+        while(elapsedTime < duration)
+        {
+            float progress = elapsedTime / duration;
+            transform.position = Vector3.Lerp(startPosition, origPos, progress);
             elapsedTime += Time.deltaTime;
             yield return null;
         }
         FoggedUp = false;
         transform.position = origPos;
-        mesh.material.color = targetColor;
+    }
+
+    private void UpdateAlphaOneTime()
+    {
+        TileSharing[] Seers = FindObjectsByType<TileSharing>(FindObjectsSortMode.None);
+        foreach(TileSharing seer in Seers)
+        {
+            seer.UpdateAlpha();
+        }
     }
 }

@@ -11,6 +11,7 @@ public class OverworldManager : MonoBehaviour
     private List<Companion> partyList;
     private List<Enemy> enemyList;
     private List<TileInfo> tiles;
+    private TileSharing[] tileSharers;
     [SerializeField] private float delayBetweenTurns;
     
     private void Awake()
@@ -71,9 +72,19 @@ public class OverworldManager : MonoBehaviour
             yield return StartCoroutine(enemyList[i].TryMoveEnemy());
         }
         leader.setMoving(false);
+        UpdateAllFog();
+    }
+
+    void UpdateAllFog()
+    {
         foreach (TileInfo tile in tiles)
         {
             tile.UpdateFog();
+        }
+        tileSharers = FindObjectsByType<TileSharing>(FindObjectsSortMode.None);
+        foreach (TileSharing tileSharer in tileSharers)
+        {
+            tileSharer.UpdateAlpha();
         }
     }
     void OnDisable()
