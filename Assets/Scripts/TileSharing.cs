@@ -17,9 +17,8 @@ public class TileSharing : MonoBehaviour
 
     void Start()
     {
-        List<TileController> tiles = GridManager.Instance.Tiles;
         sprite = transform.Find("SpriteHolder").GetComponent<SpriteRenderer>();
-        currentTile = tiles[UnityEngine.Random.Range(0,tiles.Count)];
+        RandomizeLocation();
         transform.position = currentTile.transform.position + Vector3.up * 1.25f;
         FindTileSharers();
         UpdateAlpha();
@@ -119,5 +118,10 @@ public class TileSharing : MonoBehaviour
             yield return null;
         }
         sprite.color = targetColor;
+    }
+    public void RandomizeLocation()
+    {
+        List<TileController> tiles = GridManager.Instance.Tiles;
+        currentTile = tiles[UnityEngine.Random.Range(0,tiles.Count)];
     }
 }
